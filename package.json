@@ -19,5 +19,6 @@
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
-  }
+  },
+  "type":"module"
 }
