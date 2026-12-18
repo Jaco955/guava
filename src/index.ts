@@ -40,10 +40,10 @@ const app = new App({
       const response = await axios.get(
         "https://www.thecocktaildb.com/api/json/v1/1/random.php"
       );
-      const { strDrink } = response.data.drinks;
+      const  drink  = response.data.drinks?.[0];
 
       await respond({
-        text: `${strDrink}`,
+        text: `Your cocktail rec is: ${drink.strDrink}`,
       });
     } catch (err) {
       const axiosErr = err as AxiosError;
