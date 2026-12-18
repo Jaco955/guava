@@ -1,7 +1,10 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
+
+import axios from "axios";
+import type { AxiosRequestConfig, AxiosResponse, AxiosError } from "axios";
+
 config();
-const axios = require ("axios");
 const app = new App ({
     token: process.env.SLACK_BOT_TOKEN!,
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
@@ -21,7 +24,7 @@ const app = new App ({
             await say(`Huss huss huss, <@${message.user}>`);
         }
         });
-                    app.message('potato', async ({ message, say }) => {
+    app.message('potato', async ({ message, say }) => {
         if (
             message.subtype === undefined ||
             message.subtype === 'bot_message' ||
@@ -35,7 +38,7 @@ const app = new App ({
     await ack();
 
     try {
-        const response = await axios.get("https://official-joke-api.appspot.com/random_joke");
+        const response = await axios.get("https://official-joke-api.appspot.com/random_joke/5");
         await respond({
         text:
     `${response.data.setup}
