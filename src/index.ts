@@ -1,11 +1,11 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
 
-import axios from "axios";
+
 
 config();
 
-
+const axios = require("axios");
 const app = new App ({
     token: process.env.SLACK_BOT_TOKEN!,
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
