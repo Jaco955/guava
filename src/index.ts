@@ -38,7 +38,7 @@ const app = new App({
 
     try {
       const response = await axios.get(
-        "https://official-joke-api.appspot.com/random_joke"
+        "https://www.thecocktaildb.com/api/json/v1/1/random.php"
       );
       const { setup, punchline } = response.data;
 
